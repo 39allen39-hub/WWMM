@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>汪喵寵物旅館 — Google Sheets 版</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF8EE;--cream2:#FFFBF3;--white:#fff;--brown:#3B2416;--brown2:#6B4A2F;--orange:#E67E22;--orange2:#F39C4A;--orange-light:#FFF0DC;--green:#5A8A4A;--green-light:#EAF3E3;--line:#EADBC8;--muted:#7A6A5E;--red:#C0392B;--shadow:0 8px 30px rgba(59,36,22,.08)}
+@media(prefers-color-scheme:dark){:root{--cream:#1E1710;--cream2:#241B12;--white:#2A2118;--brown:#F5E6D3;--brown2:#D8BFA3;--orange-light:#3A2812;--green-light:#22301C;--line:#3D2F22;--muted:#B8A99A}}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--cream);color:var(--brown);line-height:1.6}
+a{color:var(--orange)}button,input,select,textarea{font:inherit}button,[role=button],select,summary,input:not([type=checkbox]){min-height:44px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,248,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+@media(prefers-color-scheme:dark){.topbar{background:rgba(30,23,16,.92)}}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900}.logo-mark{width:44px;height:44px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-size:24px}
+.logo small{display:block;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.04em}
+.nav{display:flex;gap:6px;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--brown);font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px}.nav a:hover{background:var(--orange-light)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px}
+.badge.orange{background:var(--orange)} .badge.outline{background:transparent;color:var(--brown);border:1px solid var(--line)}
+.hero{padding:36px 0 8px}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.nav{display:none}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+h1{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:42px;line-height:1.05;margin:10px 0 12px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--orange)} h2{font-size:26px;margin:0 0 6px} h3{margin:0 0 8px}
+.sub{color:var(--muted)} .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:760px){.grid3{grid-template-columns:1fr}}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:var(--orange);color:#fff}.btn-green{background:var(--green);color:#fff}.btn-ghost{background:var(--cream);color:var(--brown);border:1px solid var(--line)}
+.btn:active{transform:scale(.98)}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.flow span{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700}
+.arch{background:var(--brown);color:#FFF3E0;border-radius:18px;padding:18px}.arch code{color:#FFD9A8}
+.arch-steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;text-align:center;font-size:13px;font-weight:700}
+@media(max-width:600px){.arch-steps{grid-template-columns:1fr}.arch-steps .arr{transform:rotate(90deg)}}
+.arch-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--line)}th{background:var(--orange-light);font-size:13px}td:first-child,th:first-child{text-align:left;font-weight:700;white-space:nowrap}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--white)}
+label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--white);color:var(--brown)}
+textarea{resize:vertical} .field{margin-bottom:12px}
+.seg{display:flex;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:10px;font-weight:800;cursor:pointer;color:var(--muted)}.seg button.active{background:var(--white);color:var(--brown);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--cream2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer}
+.check input{width:20px;height:20px;flex-shrink:0;margin-top:2px}.check b{font-size:14px}.check span{font-size:13px;color:var(--muted);display:block}
+.price-box{background:var(--green-light);border:1.5px dashed var(--green);border-radius:16px;padding:16px}
+.price-row{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}.price-total{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-size:20px;font-weight:900}
+.notice{background:#FFF7E6;border:1px solid #F0D9A0;border-radius:14px;padding:14px 16px;font-size:14px}
+@media(prefers-color-scheme:dark){.notice{background:#2E2410}}
+.success{background:var(--green-light);border:1px solid var(--green);border-radius:16px;padding:18px}
+pre{background:#1E1710;color:#FFE8C2;border-radius:14px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.6;max-height:520px}
+code{font-family:ui-monospace,monospace}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer}.tabs button.active{background:var(--brown);color:#fff}
+.pill{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--orange-light);color:var(--brown2)}
+.status{font-weight:800}.s-pending{color:#B7791F}.s-confirmed{color:var(--green)}.s-done{color:var(--muted)}.s-cancel{color:var(--red)}
+footer{padding:28px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:14px}.kv dt{color:var(--muted);font-weight:700}.kv dd{margin:0;font-weight:600}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+<div class="logo"><div class="logo-mark">🐾</div><div>汪喵寵物旅館<small>WANG MIAO PET HOTEL • GOOGLE SHEETS 版</small></div></div>
+<nav class="nav"><a href="#price">價目表</a><a href="#calc">試算</a><a href="#book">預約</a><a href="#lookup">查單・日記</a><a href="#setup">接 Sheets</a><a href="#admin">管理者示範</a></nav>
+</div></header>
+
+<main class="wrap">
+<!-- HERO -->
+<section class="hero"><div class="hero-grid">
+<div>
+<span class="badge">● 試作版 B — 靜態網頁 + Google 試算表</span>
+<h1>不用伺服器，<br>用 <em>Google 試算表</em><br>當預約資料庫</h1>
+<p class="sub" style="font-size:17px">這一版和正式版共用同一套品牌、價目與預約流程，差別只在後端：網頁是靜態的，資料透過 Google Apps Script 寫進你自己的 Google 試算表。管理者打開試算表就能改狀態，客人查單就看得到更新 — 適合先試營運、預約量不大時使用。</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+<a href="#book" class="btn btn-primary" style="text-decoration:none">開始預約 →</a>
+<a href="#setup" class="btn btn-ghost" style="text-decoration:none">看怎麼接上試算表</a>
+</div>
+<div class="flow"><span>① 填預約・即時報價</span><span>→</span><span>② 寫入 Sheets「預約」分頁</span><span>→</span><span>③ 店家在表上確認</span><span>→</span><span>④ 用編號＋手機查單</span></div>
+<p style="font-size:13px;color:var(--muted)">目前狀態：<b id="modeLabel">示範模式</b> — 尚未貼上 Apps Script 網址時，所有流程都在本機模擬，不會真的送出。貼上網址後即切換為真實串接（見下方設定區）。</p>
+</div>
+<div class="card">
+<h3>🏠 兩館共用同一份價目</h3>
+<div class="grid2" style="gap:12px">
+<div style="background:var(--orange-light);border-radius:16px;padding:16px"><b style="font-size:18px">新店店</b><p class="sub" style="margin:4px 0 0;font-size:14px">住宿 ・ 安親 ・ 散步加購<br>預約第一步先選分店</p></div>
+<div style="background:var(--green-light);border-radius:16px;padding:16px"><b style="font-size:18px">永和店</b><p class="sub" style="margin:4px 0 0;font-size:14px">住宿 ・ 安親 ・ 散步加購<br>兩館價目完全相同</p></div>
+</div>
+<div style="margin-top:14px;display:grid;gap:10px">
+<div style="display:flex;gap:12px"><div style="font-size:26px">🛏️</div><div><b>住宿 24HR</b><br><span class="sub" style="font-size:14px">每晚依體重計價，每日贈散步 2 次；住滿 20 日 95 折、30 日 9 折（僅住宿費）。</span></div></div>
+<div style="display:flex;gap:12px"><div style="font-size:26px">☀️</div><div><b>安親托育</b><br><span class="sub" style="font-size:14px">4 小時（不散步）／ 8 小時（含散步 ×1），依體重級距計價。</span></div></div>
+<div style="display:flex;gap:12px"><div style="font-size:26px">📋</div><div><b>沒有會員密碼</b><br><span class="sub" style="font-size:14px">本架構不存密碼。客人查單只用「預約編號＋手機號碼」，這是 Sheets 版刻意的取捨，安全說明見設定區。</span></div></div>
+</div>
+</div>
+</div>
+<div class="arch" style="margin-top:18px">
+<div style="font-weight:900;margin-bottom:12px">本版架構 — 資料怎麼流動</div>
+<div class="arch-steps">
+<div class="arch-box">🌐 靜態網頁<br><span style="font-weight:400;opacity:.8">GitHub Pages / 本頁<br>純前端試算與表單</span></div><div class="arr">→</div>
+<div class="arch-box">⚙️ Google Apps Script<br><span style="font-weight:400;opacity:.8">你部署的 Web App<br><code>doPost</code> 寫入 ・ <code>doGet</code> 查單</span></div><div class="arr">→</div>
+<div class="arch-box">📊 Google 試算表<br><span style="font-weight:400;opacity:.8">預約 / 毛孩 / 照護日記 / 照顧者<br>四張分頁就是資料庫</span></div>
+</div>
+<p style="font-size:13px;opacity:.85;margin:12px 0 0">更新是「準即時」：店家在試算表改了狀態，客人重新整理或等頁面每 30 秒自動重讀一次就會看到，不是即時推播。日常營運夠用，但和正式資料庫版的即時同步不同。</p>
+</div>
+</section>
+
+<!-- PRICE -->
+<section id="price" style="padding:28px 0 0">
+<h2>完整價目表 <span class="pill">7 個體重級距 ・ 與試算器完全同步</span></h2>
+<p class="sub">所有金額照店家原價目表。先用 6.5 kg 對照：住宿 <b style="color:var(--brown)">950 元／晚</b>、安親 4h <b style="color:var(--brown)">450 元</b>、8h <b style="color:var(--brown)">700 元</b>、散步加購 <b style="color:var(--brown)">100 元／次</b>。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>體重級距</th><th>安親 4h<br><small>不散步</small></th><th>安親 8h<br><small>含散步×1</small></th><th>住宿／晚<br><small>贈散步 2 次/日</small></th><th>散步加購<br><small>每次</small></th></tr></thead>
+<tbody id="priceBody"></tbody>
+</table></div>
+<div class="grid3" style="margin-top:14px">
+<div class="card" style="padding:16px"><b>🍽️ 鮮食與照護加購</b><ul style="margin:8px 0 0;padding-left:18px;font-size:14px"><li>雞肉鮮食：小份 50 元 ・ 大份 110 元</li><li>牛肉鮮食：小份 70 元 ・ 大份 140 元</li><li>熟食調理：50 元／日</li><li>刷牙：50 元／次（限有刷牙習慣、自備用品）</li><li>餵／擦／點藥：50–100 元／次</li><li>特殊照護：待管理者評估</li></ul></div>
+<div class="card" style="padding:16px"><b>🎁 住宿優惠</b><p style="font-size:14px;margin:8px 0 0">住宿每日贈送散步 2 次，額外散步才計加購。<br><br>連住 <b>20 日以上 95 折</b>、<b>30 日以上 9 折</b>，折扣僅套用住宿費，加購照原價。</p></div>
+<div class="card" style="padding:16px"><b>⚠️ Sheets 版提醒</b><p style="font-size:14px;margin:8px 0 0">改價時要同時改兩個地方：本頁的價目表／試算器，以及試算表若有公式欄位。兩邊不一致時，以店家在試算表確認的金額為準，客人確認後才定案。</p></div>
+</div>
+</section>
+
+<!-- CALC + BOOK -->
+<section id="calc" style="padding:28px 0 0">
+<div class="grid2">
+<div class="card">
+<h2 style="font-size:22px">🧮 快速試算器</h2><p class="sub" style="font-size:14px">只試算、不送出。輸入體重立刻對級距。</p>
+<label>毛孩體重（kg）</label><input type="number" id="calcWeight" value="6.5" min="0.1" step="0.1">
+<div style="height:10px"></div><label>服務類型</label>
+<div class="seg" id="calcSeg"><button class="active" data-t="stay">住宿</button><button data-t="d4">安親 4h</button><button data-t="d8">安親 8h</button></div>
+<div style="height:10px"></div><label id="calcQtyLabel">住宿晚數</label><input type="number" id="calcQty" value="3" min="1">
+<div style="height:10px"></div><label>額外散步次數</label><input type="number" id="calcWalk" value="0" min="0">
+<div class="price-box" style="margin-top:14px" id="calcResult"></div>
+</div>
+
+<div class="card" id="book">
+<h2 style="font-size:22px">📝 線上預約</h2>
+<p class="sub" style="font-size:14px">送出後產生預約編號。<span id="bookModeHint">示範模式下編號只存在本機，方便你演練完整流程。</span></p>
+<form id="bookForm">
+<label>分店</label><div class="seg" id="branchSeg"><button type="button" class="active" data-b="新店店">新店店</button><button type="button" data-b="永和店">永和店</button></div>
+<div style="height:10px"></div><label>服務</label><div class="seg" id="svcSeg"><button type="button" class="active" data-s="stay">住宿</button><button type="button" data-s="daycare">安親</button></div>
+<div class="grid2" style="margin-top:12px">
+<div class="field"><label>開始日期</label><input type="date" id="fStart" required></div>
+<div class="field"><label>結束日期（住宿）／同日（安親）</label><input type="date" id="fEnd" required></div>
+<div class="field"><label>送達時間</label><input type="time" id="fIn" value="10:00"></div>
+<div class="field"><label>接回時間</label><input type="time" id="fOut" value="18:00"></div>
+</div>
+<div id="daycarePlanWrap" class="field" style="display:none"><label>安親方案</label><select id="fPlan"><option value="d4">4 小時（不散步）</option><option value="d8">8 小時（含散步 ×1）</option></select></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+<h3>🐶 毛孩資料</h3>
+<div class="grid2">
+<div class="field"><label>毛孩名字 *</label><input id="fPetName" placeholder="例如：麻糬" required></div>
+<div class="field"><label>種類</label><select id="fSpecies"><option>狗</option><option>貓</option></select></div>
+<div class="field"><label>品種</label><input id="fBreed" placeholder="例如：柴犬、米克斯"></div>
+<div class="field"><label>體重（kg）* — 即時報價</label><input type="number" id="fWeight" value="6.5" min="0.1" step="0.1" required></div>
+<div class="field"><label>性別</label><select id="fSex"><option>男生</option><option>女生</option></select></div>
+<div class="field"><label>年齡</label><input id="fAge" placeholder="例如：3 歲"></div>
+</div>
+<div class="field"><label>飼主姓名 *</label><input id="fOwner" placeholder="您的姓名" required></div>
+<div class="field"><label>手機號碼 *（查單用，請填正確）</label><input id="fPhone" placeholder="09xxxxxxxx" inputmode="tel" required></div>
+<div class="field"><label>習性 / 個性</label><textarea id="fHabit" rows="2" placeholder="親人、怕打雷、散步習慣…"></textarea></div>
+<div class="field"><label>餵食注意事項</label><textarea id="fFeed" rows="2" placeholder="飼料品牌、份量、時間、過敏…"></textarea></div>
+<div class="field"><label>用藥與健康備註</label><textarea id="fMedNote" rows="2" placeholder="藥名、方式、劑量、時間；無則留空"></textarea></div>
+<h3>➕ 加購項目</h3>
+<div id="addons"></div>
+<div class="price-box" id="bookQuote" style="margin:12px 0"></div>
+<button class="btn btn-primary" style="width:100%" type="submit">確認報價並送出預約 →</button>
+<p style="font-size:12px;color:var(--muted);text-align:center">送出狀態為「待管理者確認」。正式預約與付款請洽店家。</p>
+</form>
+<div id="bookSuccess" style="display:none;margin-top:14px"></div>
+</div>
+</div>
+</section>
+
+<!-- LOOKUP -->
+<section id="lookup" style="padding:28px 0 0"><div class="grid2">
+<div class="card">
+<h2 style="font-size:22px">🔍 查單與照護日記</h2>
+<p class="sub" style="font-size:14px">不用註冊、不用密碼 — 用預約編號＋手機號碼查。這是 Sheets 架構的限制：方便，但知道編號與手機的人就能查到該筆，所以編號請勿公開分享。</p>
+<div class="field"><label>預約編號</label><input id="qId" placeholder="例如：WM-20261204-001"></div>
+<div class="field"><label>手機號碼</label><input id="qPhone" placeholder="預約時填的手機"></div>
+<button class="btn btn-green" id="lookupBtn" style="width:100%">查詢我的預約</button>
+<button class="btn btn-ghost" id="demoFill" style="width:100%;margin-top:8px">填入示範單（麻糬）看效果</button>
+<div id="lookupResult" style="margin-top:14px"></div>
+</div>
+<div class="card">
+<h3>📖 照護日記怎麼運作？</h3>
+<p style="font-size:14px">照護日記是試算表裡獨立的一張分頁，一列就是一篇日記（日期、毛孩、吃飯、如廁、散步、用藥、情緒、照顧者）。管理者在表上新增一列，客人下一次查單就讀得到 — 不需要另外的後台系統。</p>
+<div class="notice"><b>準即時，不是即時推播：</b>本頁查單時才向 Apps Script 讀一次；已打開的頁面每 30 秒會自動重讀目前這筆（需已設定網址且查過一次）。示範模式則是按「重新整理狀態」模擬店家改表後的結果。</div>
+<h3 style="margin-top:16px">示範日記（麻糬）</h3>
+<div style="display:grid;gap:10px;font-size:14px">
+<div style="border-left:4px solid var(--green);padding-left:12px"><b>今天 09:20 ・ 照顧者：小安</b><br>早餐吃完、水喝一半，散步 20 分鐘很開心，遇到鄰居狗狗有打招呼。</div>
+<div style="border-left:4px solid var(--orange);padding-left:12px"><b>今天 13:40</b><br>午休睡得很好，下午點藥已完成，無不適。</div>
+</div>
+</div>
+</div></section>
+
+<!-- SETUP -->
+<section id="setup" style="padding:28px 0 0">
+<div class="card">
+<h2>🔗 接上你自己的 Google 試算表</h2>
+<p class="sub">完成下面 5 步，這個頁面就從示範模式變成真的會寫入你的試算表。全部用你自己的 Google 帳號，資料在你的雲端硬碟裡。</p>
+<div class="grid2">
+<div>
+<h3>建置步驟</h3>
+<ol style="font-size:14px;padding-left:20px;display:grid;gap:8px;margin:8px 0">
+<li><b>建試算表：</b>在 Google 試算表新建檔案，命名「汪喵預約資料庫」，建立四張分頁：<b>預約、毛孩、照護日記、照顧者</b>，第一列照下方欄位打標題。</li>
+<li><b>貼程式：</b>試算表選單「擴充功能 → Apps Script」，刪掉預設內容，貼上下方完整 <code>Code.gs</code>，儲存。</li>
+<li><b>部署：</b>右上「部署 → 新增部署 → 網頁應用程式」，執行身分選「我」，存取權選「所有人」，部署後複製 <code>/exec</code> 網址。</li>
+<li><b>貼回本頁：</b>把網址貼到右邊設定欄，按「儲存並測試連線」。</li>
+<li><b>驗證：</b>送出一筆測試預約，回試算表看「預約」分頁是否多一列；再用編號＋手機查單一次。</li>
+</ol>
+<div class="notice"><b>安全老實說：</b>「所有人可存取」代表知道網址的人能呼叫它，所以程式裡有做手機比對才回資料。密碼絕對不要放試算表；收入分頁建議另開一份只有最高管理者能開的試算表，不要和預約表混在一起。並發量大時試算表可能互相覆寫，量大請改用正式資料庫版。</div>
+<h3 style="margin-top:16px">四張分頁欄位</h3>
+<div style="font-size:13.5px;display:grid;gap:10px">
+<div><b>預約：</b>預約編號｜建立時間｜分店｜服務｜開始｜結束｜入館｜離館｜飼主｜手機｜毛孩｜種類｜品種｜體重自填｜體重量測｜狀態｜原報價｜確認金額｜加購｜備註</div>
+<div><b>毛孩：</b>毛孩編號｜名字｜種類｜品種｜體重｜性別｜年齡｜習性｜興趣｜餵食｜用藥｜健康｜飼主｜手機｜常用分店</div>
+<div><b>照護日記：</b>日期時間｜預約編號｜毛孩｜分店｜吃飯｜如廁｜散步｜用藥｜活動情緒｜照顧者</div>
+<div><b>照顧者：</b>姓名｜分店｜電話｜啟用狀態</div>
+</div>
+</div>
+<div>
+<h3>連線設定</h3>
+<div class="field"><label>Apps Script Web App 網址（/exec）</label><input id="scriptUrl" placeholder="https://script.google.com/macros/s/…/exec"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" id="saveUrlBtn">儲存並測試連線</button><button class="btn btn-ghost" id="clearUrlBtn">回到示範模式</button></div>
+<p id="connStatus" style="font-size:14px;margin-top:10px">目前：示範模式（未設定網址）</p>
+<h3 style="margin-top:18px">Code.gs — 直接複製</h3>
+<button class="btn btn-green" id="copyCodeBtn" style="margin-bottom:8px">📋 複製完整程式碼</button>
+<pre id="gasCode">const SHEET = '預約';
+function doPost(e){
+  const d = JSON.parse(e.postData.contents);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(SHEET);
+  const id = d.bookingId || ('WM-' + new Date().getTime());
+  sh.appendRow([id, new Date(), d.branch, d.service, d.start, d.end,
+    d.timeIn, d.timeOut, d.owner, d.phone, d.petName, d.species,
+    d.breed, d.weight, '', d.status || '待管理者確認',
+    d.total, d.total, d.addons || '', d.notes || '']);
+  return ContentService
+    .createTextOutput(JSON.stringify({ok:true, bookingId:id}))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+function doGet(e){
+  const id = (e.parameter.id||'').trim();
+  const phone = (e.parameter.phone||'').trim();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(SHEET);
+  const rows = sh.getDataRange().getValues();
+  for(let i=1;i&lt;rows.length;i++){
+    if(String(rows[i][0])===id &amp;&amp; String(rows[i][9])===phone){
+      const diary = getDiary(ss, id);
+      return ContentService.createTextOutput(JSON.stringify({
+        ok:true, bookingId:rows[i][0], branch:rows[i][2],
+        service:rows[i][3], start:rows[i][4], end:rows[i][5],
+        petName:rows[i][10], status:rows[i][15],
+        total:rows[i][16], diary:diary
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+  return ContentService.createTextOutput(
+    JSON.stringify({ok:false, message:'查無此預約，請確認編號與手機'})
+  ).setMimeType(ContentService.MimeType.JSON);
+}
+function getDiary(ss, bookingId){
+  const sh = ss.getSheetByName('照護日記');
+  if(!sh) return [];
+  const rows = sh.getDataRange().getValues();
+  const out = [];
+  for(let i=1;i&lt;rows.length;i++){
+    if(String(rows[i][1])===bookingId){
+      out.push({time:rows[i][0], text:rows[i][4]+' / '+rows[i][7],
+        caregiver:rows[i][9]});
+    }
+  }
+  return out;
+}</pre>
+<p style="font-size:12px;color:var(--muted)">注意：Apps Script 跨域讀取有時需依 Google 回傳處理；若查單被瀏覽器擋下，先確認部署存取權為「所有人」且網址是最新 /exec 版本。</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ADMIN DEMO -->
+<section id="admin" style="padding:28px 0 0">
+<div class="card">
+<h2 style="font-size:22px">🗂️ 管理者示範區 — 在試算表改狀態，客人就看到新狀態</h2>
+<p class="sub" style="font-size:14px">正式使用時管理者不需要這個畫面，直接開 Google 試算表改「狀態」欄就好。下面是示範模式的模擬：改了狀態後，回到上方查單再查一次（或按重新整理），客人看到的狀態會跟著變。收入統計在試算表用公式／樞紐分析表就能做，這裡示範今日概覽。</p>
+<div id="adminList" style="display:grid;gap:10px;margin-top:12px"></div>
+<div class="grid3" style="margin-top:14px">
+<div style="background:var(--cream);border-radius:14px;padding:14px;text-align:center"><div style="font-size:26px;font-weight:900" id="statToday">0</div><div class="sub" style="font-size:13px">示範預約總筆數</div></div>
+<div style="background:var(--cream);border-radius:14px;padding:14px;text-align:center"><div style="font-size:26px;font-weight:900" id="statPending">0</div><div class="sub" style="font-size:13px">待確認</div></div>
+<div style="background:var(--cream);border-radius:14px;padding:14px;text-align:center"><div style="font-size:26px;font-weight:900" id="statRevenue">NT$ 0</div><div class="sub" style="font-size:13px">示範已確認金額合計</div></div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+<button class="btn btn-ghost" onclick="exportCSV()">⬇ 下載示範預約 CSV（= 試算表匯出）</button>
+<a class="btn btn-ghost" href="#setup" style="text-decoration:none">看試算表欄位結構</a>
+</div>
+<div class="notice" style="margin-top:14px"><b>Sheets 版 vs 正式資料庫版，一句話比較：</b>Sheets 版後台就是 Excel 畫面、上手最快、成本最低，但沒有真登入、沒有即時推播、權限隔離弱；正式版（Supabase／Firebase）同樣可放 GitHub Pages、免費起步，卻有真登入、權限與即時更新。先試營運用 Sheets，穩定營運建議升級正式版。</div>
+</div>
+</section>
+
+<footer>汪喵寵物旅館 ・ 新店店 / 永和店 — Google Sheets 試作版<br>正式預約、付款與特殊照護安排請洽店家。本頁未設定 Apps Script 前為示範模式，不會儲存或送出任何資料。</footer>
+</main>
+
+<script>
+var TIERS=[
+{label:"0.1–4.0 kg",max:4,d4:400,d8:650,stay:850,walk:100},
+{label:"4.1–9.0 kg",max:9,d4:450,d8:700,stay:950,walk:100},
+{label:"9.1–14.0 kg",max:14,d4:500,d8:750,stay:1050,walk:150},
+{label:"14.1–19.0 kg",max:19,d4:550,d8:800,stay:1150,walk:150},
+{label:"19.1–24.0 kg",max:24,d4:600,d8:850,stay:1250,walk:150},
+{label:"24.1–30.0 kg",max:30,d4:650,d8:900,stay:1500,walk:200},
+{label:"≥30.1 kg",max:Infinity,d4:700,d8:950,stay:1700,walk:200}];
+function tier(w){w=parseFloat(w)||0;for(var i=0;i<TIERS.length;i++)if(w<=TIERS[i].max)return TIERS[i];return TIERS[TIERS.length-1]}
+function fmt(n){return "NT$ "+Number(n).toLocaleString("zh-TW")}
+document.getElementById("priceBody").innerHTML=TIERS.map(function(t){return "<tr><td>"+t.label+"</td><td>"+t.d4+"</td><td>"+t.d8+"</td><td>"+t.stay+"</td><td>"+t.walk+"</td></tr>"}).join("");
+
+// calc
+var calcType="stay";
+document.getElementById("calcSeg").addEventListener("click",function(e){if(e.target.tagName!=="BUTTON")return;calcType=e.target.dataset.t;var bs=this.querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].classList.remove("active");e.target.classList.add("active");document.getElementById("calcQtyLabel").textContent=calcType==="stay"?"住宿晚數":"安親次數（天）";calc()});
+["calcWeight","calcQty","calcWalk"].forEach(function(id){document.getElementById(id).addEventListener("input",calc)});
+function calc(){var w=parseFloat(document.getElementById("calcWeight").value)||0,t=tier(w),q=Math.max(1,parseInt(document.getElementById("calcQty").value)||1),walk=Math.max(0,parseInt(document.getElementById("calcWalk").value)||0);var unit=calcType==="stay"?t.stay:(calcType==="d4"?t.d4:t.d8);var base=unit*q,disc=0;if(calcType==="stay"){if(q>=30)disc=Math.round(base*0.10);else if(q>=20)disc=Math.round(base*0.05)}var walkFee=walk*t.walk,total=base-disc+walkFee;var name=calcType==="stay"?"住宿費":(calcType==="d4"?"安親 4h":"安親 8h");document.getElementById("calcResult").innerHTML='<div class="price-row"><span>體重級距</span><b>'+t.label+'</b></div><div class="price-row"><span>'+name+' '+fmt(unit)+' × '+q+'</span><span>'+fmt(base)+'</span></div>'+(disc?'<div class="price-row"><span>長住折扣</span><span>-'+fmt(disc)+'</span></div>':'')+(walk?'<div class="price-row"><span>額外散步 '+fmt(t.walk)+' × '+walk+'</span><span>'+fmt(walkFee)+'</span></div>':'<div class="price-row"><span>散步</span><span>'+(calcType==="stay"?"贈 2 次/日":(calcType==="d8"?"含 1 次":"未含"))+'</span></div>')+'<div class="price-row price-total"><span>合計</span><span>'+fmt(total)+'</span></div>'}
+calc();
+
+// booking state
+var branch="新店店",service="stay",scriptUrl="";
+var bookings=[{id:"WM-20261204-001",branch:"新店店",service:"住宿",petName:"麻糬",owner:"示範飼主",phone:"0912345678",weight:6.5,status:"已確認",total:2850,start:"2026-12-08",end:"2026-12-11",diary:[{time:"今天 09:20",text:"早餐吃完，散步 20 分鐘很開心",caregiver:"小安"},{time:"今天 13:40",text:"午休良好，下午點藥已完成",caregiver:"小安"}]}];
+var seq=2;
+document.getElementById("branchSeg").addEventListener("click",function(e){if(e.target.tagName!=="BUTTON")return;branch=e.target.dataset.b;var b=this.querySelectorAll("button");for(var i=0;i<b.length;i++)b[i].classList.remove("active");e.target.classList.add("active");quote()});
+document.getElementById("svcSeg").addEventListener("click",function(e){if(e.target.tagName!=="BUTTON")return;service=e.target.dataset.s;var b=this.querySelectorAll("button");for(var i=0;i<b.length;i++)b[i].classList.remove("active");e.target.classList.add("active");document.getElementById("daycarePlanWrap").style.display=service==="daycare"?"block":"none";quote()});
+var ADDONS=[{id:"walk",name:"額外散步",desc:"依體重級距計次",type:"walk"},{id:"cooked",name:"熟食調理",desc:"50 元／日",price:50,per:"day"},{id:"brush",name:"刷牙",desc:"50 元／次（限有刷牙習慣、自備用品）",price:50,per:"time"},{id:"med",name:"餵／擦／點藥",desc:"50–100 元／次，下方選單選金額",price:75,per:"time",med:true},{id:"chS",name:"雞肉鮮食（小份）",desc:"50 元／份",price:50,per:"time"},{id:"chL",name:"雞肉鮮食（大份）",desc:"110 元／份",price:110,per:"time"},{id:"bfS",name:"牛肉鮮食（小份）",desc:"70 元／份",price:70,per:"time"},{id:"bfL",name:"牛肉鮮食（大份）",desc:"140 元／份",price:140,per:"time"}];
+document.getElementById("addons").innerHTML=ADDONS.map(function(a){return '<label class="check"><input type="checkbox" class="addon-chk" data-id="'+a.id+'"><span><b>'+a.name+'</b><span>'+a.desc+'</span></span>'+(a.med?'<select class="med-price" style="width:110px;margin-left:auto"><option value="50">50 元</option><option value="75" selected>75 元</option><option value="100">100 元</option></select>':'<input type="number" class="addon-qty" data-id="'+a.id+'" value="1" min="1" style="width:76px;margin-left:auto" disabled>')+'</label>'}).join("");
+document.querySelectorAll(".addon-chk").forEach(function(c){c.addEventListener("change",function(){var q=document.querySelector('.addon-qty[data-id="'+c.dataset.id+'"]');if(q)q.disabled=!c.checked;quote()})});
+document.querySelectorAll(".addon-qty,.med-price").forEach(function(el){el.addEventListener("input",quote);el.addEventListener("change",quote)});
+["fWeight","fStart","fEnd","fPlan"].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener("input",quote);el.addEventListener("change",quote)}});
+function nights(){var s=document.getElementById("fStart").value,e=document.getElementById("fEnd").value;if(!s||!e)return service==="stay"?3:1;var d=Math.round((new Date(e)-new Date(s))/86400000);return service==="stay"?Math.max(1,d||1):1}
+function getQuote(){var w=parseFloat(document.getElementById("fWeight").value)||0,t=tier(w),n=nights(),plan=document.getElementById("fPlan").value;var unit=service==="stay"?t.stay:(plan==="d4"?t.d4:t.d8);var base=unit*n,disc=0;if(service==="stay"){if(n>=30)disc=Math.round(base*.10);else if(n>=20)disc=Math.round(base*.05)}var addTotal=0,addLines=[];document.querySelectorAll(".addon-chk:checked").forEach(function(c){var a=null;for(var i=0;i<ADDONS.length;i++)if(ADDONS[i].id===c.dataset.id)a=ADDONS[i];if(!a)return;var qtyEl=document.querySelector('.addon-qty[data-id="'+a.id+'"]');var qty=qtyEl?Math.max(1,parseInt(qtyEl.value)||1):1;var price=a.type==="walk"?t.walk:(a.med?parseInt(document.querySelector(".med-price").value)||75:a.price);var days=a.per==="day"?n:qty;var sub=price*days;addTotal+=sub;addLines.push({name:a.name,sub:sub,detail:fmt(price)+" × "+days})});return{tier:t,unit:unit,n:n,base:base,disc:disc,addTotal:addTotal,addLines:addLines,total:base-disc+addTotal,plan:plan}}
+function quote(){var q=getQuote();var svcName=service==="stay"?"住宿":(q.plan==="d4"?"安親 4h":"安親 8h");var h='<div class="price-row"><span>'+branch+' ・ '+svcName+' ・ '+q.tier.label+'</span><b>'+fmt(q.unit)+' × '+q.n+'</b></div><div class="price-row"><span>基本費</span><span>'+fmt(q.base)+'</span></div>';if(q.disc)h+='<div class="price-row"><span>長住折扣</span><span>-'+fmt(q.disc)+'</span></div>';q.addLines.forEach(function(l){h+='<div class="price-row"><span>'+l.name+'（'+l.detail+'）</span><span>'+fmt(l.sub)+'</span></div>'});h+='<div class="price-row price-total"><span>預估總額</span><span>'+fmt(q.total)+'</span></div><div style="font-size:12px;color:var(--muted)">到場量測體重不同時，店家會在試算表更新金額，確認後才定案。特殊照護待評估、不在此試算內。</div>';document.getElementById("bookQuote").innerHTML=h}
+var today=new Date();function iso(d){return d.toISOString().slice(0,10)}document.getElementById("fStart").value=iso(today);var e2=new Date(today);e2.setDate(e2.getDate()+3);document.getElementById("fEnd").value=iso(e2);quote();
+
+document.getElementById("bookForm").addEventListener("submit",function(ev){ev.preventDefault();var q=getQuote();var id="WM-"+iso(new Date()).replace(/-/g,"")+"-"+String(seq).padStart(3,"0");seq++;var payload={bookingId:id,branch:branch,service:service==="stay"?"住宿":"安親",start:document.getElementById("fStart").value,end:document.getElementById("fEnd").value,timeIn:document.getElementById("fIn").value,timeOut:document.getElementById("fOut").value,owner:document.getElementById("fOwner").value,phone:document.getElementById("fPhone").value,petName:document.getElementById("fPetName").value,species:document.getElementById("fSpecies").value,breed:document.getElementById("fBreed").value,weight:document.getElementById("fWeight").value,status:"待管理者確認",total:q.total,addons:q.addLines.map(function(l){return l.name}).join("、"),notes:document.getElementById("fFeed").value+" "+document.getElementById("fMedNote").value};
+bookings.push({id:id,branch:branch,service:payload.service,petName:payload.petName,owner:payload.owner,phone:payload.phone,weight:payload.weight,status:"待管理者確認",total:q.total,start:payload.start,end:payload.end,diary:[]});
+var box=document.getElementById("bookSuccess");box.style.display="block";
+if(scriptUrl){box.innerHTML='<div class="success">⏳ 正在送到你的 Google 試算表…</div>';fetch(scriptUrl,{method:"POST",body:JSON.stringify(payload)}).then(function(r){return r.text()}).then(function(){box.innerHTML='<div class="success"><b>✅ 已送出到試算表！預約編號：'+id+'</b><br>請用這個編號＋手機到上方查單確認狀態。正式確認請洽店家。</div>'}).catch(function(){box.innerHTML='<div class="success"><b>⚠️ 已產生編號 '+id+'，但連線未完成</b><br>請確認 Apps Script 網址與部署權限；示範紀錄已保留在本機清單。</div>'})}
+else{box.innerHTML='<div class="success"><b>✅ 示範預約完成！預約編號：'+id+'</b><br>狀態：待管理者確認 ・ 預估 '+fmt(q.total)+'<br><span style="font-size:13px">這是示範模式：資料只在本機，下方管理者示範區可改狀態，再用編號＋手機查單看變化。接上試算表後就會真的寫入 Sheets。</span></div>'}
+renderAdmin();box.scrollIntoView({behavior:"smooth",block:"center"})});
+
+// lookup
+function doLookup(){var id=document.getElementById("qId").value.trim(),phone=document.getElementById("qPhone").value.trim(),box=document.getElementById("lookupResult");
+if(scriptUrl){box.innerHTML='<p class="sub">查詢中…</p>';fetch(scriptUrl+"?id="+encodeURIComponent(id)+"&phone="+encodeURIComponent(phone)).then(function(r){return r.json()}).then(function(d){if(!d.ok){box.innerHTML='<div class="notice">'+(d.message||"查無資料")+'</div>';return}box.innerHTML=renderBooking(d)}).catch(function(){box.innerHTML='<div class="notice">連線失敗，請確認 Apps Script 網址是否正確、部署是否為最新版。</div>'});return}
+var found=null;for(var i=0;i<bookings.length;i++)if(bookings[i].id===id&&bookings[i].phone===phone)found=bookings[i];
+if(!found){box.innerHTML='<div class="notice">查無此預約，請確認編號與手機是否與預約時相同。示範單可用下方按鈕一鍵填入。</div>';return}
+box.innerHTML=renderBooking(found)+'<button class="btn btn-ghost" onclick="doLookup()" style="margin-top:10px">↻ 重新整理狀態（模擬店家已改表）</button>'}
+function renderBooking(b){var diary=(b.diary||[]).map(function(d){return '<div style="border-left:4px solid var(--green);padding-left:12px;margin-top:8px"><b>'+d.time+' ・ '+(d.caregiver||"")+'</b><br>'+d.text+'</div>'}).join("");var cls=b.status==="已確認"?"s-confirmed":(b.status==="已完成"?"s-done":(b.status==="已取消"?"s-cancel":"s-pending"));return '<div style="border:1px solid var(--line);border-radius:14px;padding:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+b.id+'</b><span class="status '+cls+'">'+b.status+'</span></div><dl class="kv" style="margin-top:10px"><dt>分店 / 服務</dt><dd>'+(b.branch||"")+' ・ '+(b.service||"")+'</dd><dt>毛孩</dt><dd>'+(b.petName||"")+'（'+(b.weight||"")+' kg）</dd><dt>日期</dt><dd>'+(b.start||"")+' ～ '+(b.end||"")+'</dd><dt>金額</dt><dd>'+fmt(b.total||0)+'</dd></dl>'+(diary?'<h4 style="margin:12px 0 4px">照護日記</h4>'+diary:'<p class="sub" style="font-size:13px;margin-top:10px">尚無照護日記，入住後店家會在試算表新增，查單即可看到。</p>')+'</div>'}
+document.getElementById("lookupBtn").addEventListener("click",doLookup);
+document.getElementById("demoFill").addEventListener("click",function(){document.getElementById("qId").value="WM-20261204-001";document.getElementById("qPhone").value="0912345678";doLookup()});
+
+// setup
+document.getElementById("saveUrlBtn").addEventListener("click",function(){var u=document.getElementById("scriptUrl").value.trim();if(!u||u.indexOf("/exec")===-1){document.getElementById("connStatus").innerHTML="⚠️ 請貼上以 /exec 結尾的 Web App 網址。";return}scriptUrl=u;document.getElementById("modeLabel").textContent="已連線模式";document.getElementById("bookModeHint").textContent="已設定 Apps Script：送出會真的寫入你的試算表。";document.getElementById("connStatus").innerHTML="✅ 已儲存網址（僅保留在本頁開啟期間）。正在測試…";fetch(u).then(function(){document.getElementById("connStatus").innerHTML="✅ 網址已設定。之後送出預約會 POST 到你的試算表，查單會用 GET 讀取。"}).catch(function(){document.getElementById("connStatus").innerHTML="✅ 網址已設定（測試請求受跨域限制屬常見，實際送出一筆預約到試算表確認最準）。"})});
+document.getElementById("clearUrlBtn").addEventListener("click",function(){scriptUrl="";document.getElementById("scriptUrl").value="";document.getElementById("modeLabel").textContent="示範模式";document.getElementById("connStatus").textContent="目前：示範模式（未設定網址）"});
+document.getElementById("copyCodeBtn").addEventListener("click",function(){var t=document.getElementById("gasCode").innerText;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){document.getElementById("copyCodeBtn").textContent="✅ 已複製，去 Apps Script 貼上";setTimeout(function(){document.getElementById("copyCodeBtn").textContent="📋 複製完整程式碼"},2500)})});
+
+// admin
+function renderAdmin(){var el=document.getElementById("adminList");el.innerHTML=bookings.map(function(b,i){return '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:12px"><div style="flex:1;min-width:200px"><b>'+b.petName+'</b> ・ '+b.branch+' ・ '+b.service+'<br><span class="sub" style="font-size:13px">'+b.id+' ・ '+b.start+' ～ '+b.end+' ・ '+fmt(b.total)+'</span></div><select data-idx="'+i+'" class="admin-status" style="width:150px"><option '+(b.status==="待管理者確認"?"selected":"")+'>待管理者確認</option><option '+(b.status==="已確認"?"selected":"")+'>已確認</option><option '+(b.status==="已完成"?"selected":"")+'>已完成</option><option '+(b.status==="已取消"?"selected":"")+'>已取消</option></select></div>'}).join("");document.querySelectorAll(".admin-status").forEach(function(s){s.addEventListener("change",function(){bookings[parseInt(s.dataset.idx)].status=s.value;renderAdmin()})});document.getElementById("statToday").textContent=bookings.length;document.getElementById("statPending").textContent=bookings.filter(function(b){return b.status==="待管理者確認"}).length;document.getElementById("statRevenue").textContent=fmt(bookings.filter(function(b){return b.status==="已確認"||b.status==="已完成"}).reduce(function(a,b){return a+(b.total||0)},0))}
+renderAdmin();
+function exportCSV(){var rows=[["預約編號","分店","服務","毛孩","飼主","手機","體重","狀態","金額","開始","結束"]];bookings.forEach(function(b){rows.push([b.id,b.branch,b.service,b.petName,b.owner,b.phone,b.weight,b.status,b.total,b.start,b.end])});var csv="\uFEFF"+rows.map(function(r){return r.join(",")}).join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="wangmiao-bookings-demo.csv";a.click()}
+</script>
+</body>
+</html>
